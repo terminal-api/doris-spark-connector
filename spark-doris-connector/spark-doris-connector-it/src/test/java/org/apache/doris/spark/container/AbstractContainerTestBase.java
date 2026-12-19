@@ -31,6 +31,7 @@ import org.apache.http.util.EntityUtils;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -100,6 +101,7 @@ public abstract class AbstractContainerTestBase {
         return dorisContainerService.getInstanceHost();
     }
 
+    @AfterClass
     public static void closeContainers() {
         LOG.info("Starting to close containers.");
         closeDorisContainer();
