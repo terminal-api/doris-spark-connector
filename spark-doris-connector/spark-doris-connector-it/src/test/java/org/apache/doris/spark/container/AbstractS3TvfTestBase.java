@@ -52,7 +52,7 @@ public abstract class AbstractS3TvfTestBase extends AbstractContainerTestBase {
 
     private static final int MINIO_PORT = 9000;
     private static final String MINIO_IMAGE =
-            "quay.io/minio/minio:RELEASE.2024-10-13T13-34-11Z";
+            "bitnamilegacy/minio:2024.10.13-debian-12-r1";
 
     private static GenericContainer<?> minio;
     private static S3Client s3Client;
@@ -64,7 +64,7 @@ public abstract class AbstractS3TvfTestBase extends AbstractContainerTestBase {
                 new GenericContainer<>(DockerImageName.parse(MINIO_IMAGE))
                         .withEnv("MINIO_ROOT_USER", S3_ACCESS_KEY)
                         .withEnv("MINIO_ROOT_PASSWORD", S3_SECRET_KEY)
-                        .withCommand("server", "/data")
+                        .withCommand("/opt/bitnami/scripts/minio/run.sh")
                         .withExposedPorts(MINIO_PORT)
                         .waitingFor(Wait.forHttp("/minio/health/live").forPort(MINIO_PORT));
         minio.start();
